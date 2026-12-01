@@ -1,18 +1,22 @@
-# Build Environment
+# Build environment
 
-Docker image for generic build steps. **Not for deployments** — use this image only in build stages of a multi-stage Dockerfile.
+**Compile applications with one shared toolchain.**
 
-The image is based on [mwaeckerlin/very-base](https://github.com/mwaeckerlin/very-base) and includes often needed development tools: C and C++ tool chain with autotools, git, gpg, curl, Node.js of the current LTS (Alpine package `nodejs-current`) with npm and yarn, Python with pip, PHP, Ruby and upx. The build argument `PACKAGES` replaces that list. The image is published for `linux/amd64` and `linux/arm64`.
+`mwaeckerlin/build` provides compilers and language tools for build stages in multi-stage Dockerfiles. Build commands run as the unprivileged user `coder` in `/app`.
 
-## Security
+The image is based on [mwaeckerlin/very-base](https://github.com/mwaeckerlin/very-base) and includes a C and C++ toolchain with autotools, git, gpg, curl, Node.js from Alpine's `nodejs-current` package with npm and yarn, Python with pip, PHP, Ruby and upx. The build argument `PACKAGES` replaces that list. The image is published for `linux/amd64` and `linux/arm64`.
 
-The image uses a `${BUILD_USER}` (coder) for building and a separate `${RUN_USER}` for running the application, so the runtime user cannot overwrite files owned by the build user. Security is key. Additional useful variables are available from the upper base image [mwaeckerlin/scratch](https://github.com/mwaeckerlin/scratch).
+## Image authors
 
-Trade-off: `PATH` contains the relative entries `node_modules/.bin` and `/app/node_modules/.bin` so that locally installed Node tools can be called directly in build steps. They are listed *after* the system paths, so a binary installed by an npm package can never shadow a system command.
+This is a **build-only image**. Use a runtime base such as [mwaeckerlin/scratch](https://github.com/mwaeckerlin/scratch) for the final production stage, and copy only the application and its required libraries into it.
 
-## Example
+`${BUILD_USER}` (`coder`) owns build output; `${RUN_USER}` identifies the separate runtime user. The runtime user cannot overwrite files owned by the build user. [mwaeckerlin/scratch](https://github.com/mwaeckerlin/scratch) documents the inherited variables.
 
-Use as a build stage in a multi-stage Dockerfile:
+`PATH` searches the system directories before the relative directory `node_modules/.bin` and the absolute directory `/app/node_modules/.bin`. Build steps can call locally installed Node.js tools by name, while commands present in the earlier system directories take precedence.
+
+### Build stage
+
+The final stage copies the output of the build stage:
 
 ```Dockerfile
 FROM mwaeckerlin/build AS build
@@ -34,4 +38,4 @@ npm test
 
 `npm test` checks the feature register ([FEATURES.md](FEATURES.md), [TESTS.md](TESTS.md)) and runs the image contract `tests/config-contract.sh`. The image is built and published by the reusable workflow of [mwaeckerlin/scratch](https://github.com/mwaeckerlin/scratch#publishing-on-docker-hub).
 
-The building blocks, the runs and the deployment are described in [ARCHITECTURE.md](ARCHITECTURE.md).
+The build stages and publication are described in [ARCHITECTURE.md](ARCHITECTURE.md).

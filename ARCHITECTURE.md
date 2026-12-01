@@ -5,11 +5,11 @@
 | Subject | Image `mwaeckerlin/build` and its build |
 | Reader | Administrator, developer |
 | Basis | Source, [FEATURES.md](FEATURES.md) and [TESTS.md](TESTS.md) of this repository |
-| Date | 2026-10-30 |
+| Date | 2026-12-01 |
 
 ## 1. Introduction and Goals
 
-The image is a [build stage](#build-stage) base with the usual tools of a build; it is never deployed.
+`mwaeckerlin/build` provides compilers, language runtimes and development libraries for a [build stage](#build-stage). Production images copy its output into a separate runtime stage.
 
 ### 1.1 Requirements overview
 
@@ -31,8 +31,6 @@ The image carries a C and C++ tool chain, autotools, git, gpg, curl, Node.js of 
 | Developer of this image | Changes the package list and runs `npm test` |
 
 ## 2. Architecture Constraints
-
-The constraints come from the image family.
 
 ### 2.1 Technical constraints
 
@@ -175,8 +173,6 @@ arm64 --> img : latest-arm64
 
 ## 8. Cross-cutting Concepts
 
-The concepts below apply to every building block.
-
 ### 8.1 Security
 
 `PATH` puts the system directories before the relative entries, so an npm package cannot shadow a system command (F3); the README names the trade-off of the relative entries.
@@ -187,15 +183,11 @@ The concepts below apply to every building block.
 
 ## 9. Architecture Decisions
 
-The decision below shapes the Dockerfile.
-
 ### 9.1 Shell kept
 
-A build stage needs a shell and a package manager, so this image is no [headless](#headless) image; its result goes into a headless final stage.
+The shell and package manager run build steps. The derived application's final stage contains only its runtime files and uses a [headless](#headless) base.
 
 ## 10. Quality Requirements
-
-The scenarios below are measured by the tests named.
 
 ### 10.1 Quality scenarios
 
@@ -214,8 +206,6 @@ The repository carries no `LICENSE`.
 
 ## 12. Glossary
 
-The terms of this document and the providers of its external dependencies.
-
 ### 12.1 Terms
 
 | Term | Meaning |
@@ -225,8 +215,6 @@ The terms of this document and the providers of its external dependencies.
 | <a id="runtime-base"></a>Runtime base | `mwaeckerlin/scratch`, the empty image with the users of the family that every delivered image of the family starts from |
 
 ### 12.2 Logical designations
-
-The external dependencies stand under their function in this document; the table names who provides them.
 
 | Logical designation | Description | Company in the UK | Company in Switzerland |
 | --- | --- | --- | --- |

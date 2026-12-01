@@ -1,4 +1,5 @@
-# Changelog
+- 2026-12-01 **1.1.3**
+    - Documentation explains the shared toolchain, separate build and runtime users, and the final production stage
 
 - 2026-11-19 **1.1.2**
     - Node.js 26, the current LTS, from the Alpine package `nodejs-current`; the image had Node.js 24.22 from the package `nodejs`
