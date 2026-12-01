@@ -1,3 +1,6 @@
+- 2026-12-01 **1.1.4**
+    - A push cancels the running pipeline of an earlier commit of the same branch
+
 - 2026-12-01 **1.1.3**
     - Documentation explains the shared toolchain, separate build and runtime users, and the final production stage
 
