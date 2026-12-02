@@ -36,6 +36,6 @@ npm run build
 npm test
 ```
 
-`npm test` checks the feature register ([FEATURES.md](FEATURES.md), [TESTS.md](TESTS.md)) and runs the image contract `tests/config-contract.sh`. The image is built and published by the reusable workflow of [mwaeckerlin/scratch](https://github.com/mwaeckerlin/scratch#publishing-on-docker-hub).
+`npm test` checks the feature register ([FEATURES.md](FEATURES.md), [TESTS.md](TESTS.md)), checks the pipeline contract `tests/pipeline-contract.sh` and runs the image contract `tests/config-contract.sh`. `npm test` does not build the image itself; it tests the image of the last `npm run build`. The image is built and published by the reusable workflow of [mwaeckerlin/scratch](https://github.com/mwaeckerlin/scratch#publishing-on-docker-hub).
 
 The build stages and publication are described in [ARCHITECTURE.md](ARCHITECTURE.md).
